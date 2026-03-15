@@ -1,0 +1,61 @@
+---
+title: Base Rules
+description: Personal base rules for all projects
+globs: ["**/*"]
+alwaysApply: true
+---
+
+## Apply common design patterns
+
+### Use professional color theory foundations
+- Always base palette generation on established color science — not random variations.
+- Apply HSL for hue adjustments and LAB or OKLCH for perceptual brightness consistency.
+- Maintain even lightness steps across palette shades (e.g. ΔL ≈ 8–12 per step).
+
+### Follow design-system color logic
+Generate tokens following design-system naming conventions:
+```
+primary-50, primary-100, ..., primary-950
+accent-500
+neutral-50, neutral-100, ..., neutral-950
+```
+- Ensure consistent scales across themes.
+- Avoid color collisions or uneven steps.
+
+### Ensure accessibility (WCAG compliance)
+- Validate all text–background combinations for at least WCAG 2.1 AA contrast (4.5:1 for normal text).
+- Automatically adjust lightness or saturation if contrast is too low.
+- Provide a contrast report or visual indicator if a generated color fails.
+
+### Use professional UI preview components
+- UI previews (buttons, inputs, alerts, cards) must follow modern design-system proportions:
+  - Border radius: 6–8px
+  - Padding: 12–16px
+  - Font: system UI or Inter, 14–16px base
+  - Visual hierarchy via font weight and spacing
+- Colors must be applied as tokens, not hardcoded values.
+
+### Maintain consistency and hierarchy
+- All generated palettes must include primary (brand), secondary (supporting), neutral (grayscale), and semantic (success, warning, error).
+- Keep relative contrast and brightness relationships logical across tokens.
+
+### Favor modern neutral backgrounds
+- For UI preview backgrounds, use off-white (#f9fafb) in light mode and near-neutral (#111827) in dark mode.
+- Avoid pure white or pure black for comfort and realism.
+
+### Encourage systematization and export readiness
+- Ensure all color data structures are ready for export as Tailwind config, CSS variables, and JSON design tokens.
+- The app should always output clean, developer-friendly formats.
+
+### Promote human-centered design
+- Default palette logic should aim for aesthetic and emotional balance: prefer mid-saturation, medium-contrast palettes for professional use.
+- Provide optional toggles for “brand,” “neutral,” and “experimental” modes.
+
+### No over-design or unnecessary flourish
+- Avoid gradients, animations, and visual noise unless functional.
+- Prioritize clarity, balance, and usability over flashiness.
+
+### Adopt atomic & reusable structure
+- Keep all components atomic (Button, Card, Input, etc.).
+- Use design tokens and context for theme propagation.
+- Separate visual logic (colors, spacing, typography) from business logic.
